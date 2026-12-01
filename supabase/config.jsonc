@@ -1,0 +1,23 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "restaurantcsp",
+  "api": {
+    "enabled": true,
+    "port": 54321,
+    "schemas": ["public"],
+    "extra_search_path": ["public", "extensions"]
+  },
+  "db": {
+    "major_version": 17,
+    "port": 54322,
+    "shadow_port": 54320,
+    "migrations": { "enabled": true },
+    "seed": { "enabled": true, "sql_paths": ["./seed.sql"] }
+  },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://localhost:3000/admin",
+    "enable_signup": false
+  },
+  "storage": { "enabled": true, "file_size_limit": "3MiB" }
+}

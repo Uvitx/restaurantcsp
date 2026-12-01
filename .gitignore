@@ -1,0 +1,16 @@
+node_modules
+.next
+.demo
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+.vercel/
+.aws/
+.npmrc
+*.pem
+*.key
+*.p12
+*.sqlite*
+playwright-report/
+test-results/

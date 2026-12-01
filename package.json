@@ -1,0 +1,41 @@
+{
+  "name": "restaurantcsp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:staging": "node --env-file=.env.staging.local tests/supabase-staging.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "5.3.0",
+    "@fontsource/playfair-display": "5.3.0",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "autoprefixer": "10.7.1",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "lucide-react": "1.85.0",
+    "next": "16.4.6",
+    "postcss": "8.5.34",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "supabase": "3.5.0"
+  }
+}
