@@ -1,0 +1,15 @@
+.env*
+.demo/
+.vercel/
+.next/
+node_modules/
+supabase/.temp/
+supabase/.branches/
+playwright-report/
+test-results/
+*.pem
+*.key
+*.p12
+*.sqlite*
+.aws/
+.npmrc

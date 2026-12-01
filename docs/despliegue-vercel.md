@@ -22,6 +22,17 @@ Los hosts ajenos que por error lleguen a esta aplicación reciben 404. POS, empr
 4. Introducir las variables de .env.example en sus entornos correspondientes. SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY y LEAD_HASH_SECRET son obligatorias en Vercel. Generar el secreto de hash por entorno, por ejemplo con openssl rand -hex 32. Vercel inyecta VERCEL, VERCEL_ENV y VERCEL_URL con las variables de sistema habilitadas. SQLite queda reservado al equipo local.
 5. GA4_ID, GTM_ID y GOOGLE_SITE_VERIFICATION son opcionales. Mantener los identificadores de medición de producción en Production para que las pruebas no alteren sus estadísticas.
 
+## Primera comprobación en Preview
+
+Para controlar el entorno del primer despliegue, vincular esta carpeta a un proyecto nuevo o dedicado mediante `vercel link` sin conectar todavía el repositorio a la integración Git. La importación desde GitHub puede activar un despliegue al conectar la rama principal.
+
+1. Iniciar sesión en Vercel en el equipo propietario del proyecto. Elegir Next.js y Node 22.x. Mantener el proyecto sin dominios personalizados durante esta comprobación.
+2. En **Settings → Environment Variables**, cargar las cuatro variables de restaurantcsp-staging con alcance **Preview**. Añadir los valores desde el gestor de variables de Vercel. El archivo local .env.staging.local está excluido de Git y de las cargas con Vercel CLI.
+3. Activar la protección de acceso del Preview. Para revisar la configuración antes de desplegar, ejecutar `vercel pull --environment=preview` y `vercel build`. Cuando se autorice crear la vista previa, ejecutar `vercel deploy` y usar la URL única devuelta por la CLI, que coincide con VERCEL_URL.
+4. En la URL generada comprobar la vitrina en /, el CMS en /admin y la cabecera X-Robots-Tag. Repetir el ciclo de borrador, publicación e imagen privada con usuarios de staging.
+
+Referencias oficiales. [Primer despliegue desde Vercel CLI](https://vercel.com/docs/projects/deploy-from-cli) · [Variables por entorno de Vercel](https://vercel.com/docs/environment-variables)
+
 ## Validación antes del lanzamiento
 
 - Ejecutar npm run typecheck, npm run lint y npm run build. Para probar el build local, iniciar LOCAL_DEMO=1 npm run start -- --hostname 127.0.0.1.
